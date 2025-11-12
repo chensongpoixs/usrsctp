@@ -1,10 +1,7 @@
 # Project definition
 project('usrsctplib', 'c',
     version: '0.9.5.0',
-    default_options: [
-        'c_std=c99',
-        'warning_level=2',
-    ],
+    default_options: ['c_std=c99'],
     meson_version: '>=0.49.0')
 
 # Shared library API and ABI versions
@@ -30,6 +27,8 @@ if compiler.get_argument_syntax() == 'msvc'
 else
     compiler_args = compiler.get_supported_arguments([
         '-pedantic',
+        '-Wall',
+        '-Wextra',
         '-Wfloat-equal',
         '-Wshadow',
         '-Wpointer-arith',
@@ -77,10 +76,6 @@ elif system in ['darwin', 'ios']
             '-Wno-address-of-packed-member',
             '-Wno-deprecated-declarations',
         ]), language: 'c')
-elif system == 'qnx'
-    add_project_arguments([
-        '-D_QNX_SOURCE',
-    ], language: 'c')
 elif system == 'windows'
     dependencies += compiler.find_library('ws2_32', required: true)
     dependencies += compiler.find_library('iphlpapi', required: true)
@@ -95,7 +90,7 @@ else
 endif
 
 # Feature: sys/queue
-if system != 'qnx' and compiler.has_header('sys/queue.h')
+if compiler.has_header('sys/queue.h')
     add_project_arguments('-DHAVE_SYS_QUEUE_H', language: 'c')
 endif
 

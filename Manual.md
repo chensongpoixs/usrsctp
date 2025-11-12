@@ -7,7 +7,7 @@ Like TCP, SCTP provides reliable, connection oriented data delivery with congest
 In this manual the socket API for the SCTP User-land implementation will be described.  It is based on [RFC 6458](https://tools.ietf.org/html/rfc6458). The main focus of this document is on pointing out the differences to the SCTP Sockets API. For all aspects of the sockets API that are not mentioned in this document, please refer to [RFC 6458](https://tools.ietf.org/html/rfc6458). Questions about SCTP itself can hopefully be answered by [RFC 4960](https://tools.ietf.org/html/rfc4960).
 
 ## Getting Started
-The user-land stack has been tested on FreeBSD 10.0, OpenBSD 7.0, Ubuntu 11.10, Windows 7, Mac OS X 10.6, and Mac OS X 10.7. The current version of the user-land stack is provided on [github](https://github.com/sctplab/usrsctp). Download the tarball and untar it in a folder of your choice. The tarball contains all the sources to build the libusrsctp, which has to be linked to the object file of an example program. In addition there are two applications in the folder `programs` that can be built and run.
+The user-land stack has been tested on FreeBSD 10.0, Ubuntu 11.10, Windows 7, Mac OS X 10.6, and Mac OS X 10.7. The current version of the user-land stack is provided on [github](https://github.com/sctplab/usrsctp). Download the tarball and untar it in a folder of your choice. The tarball contains all the sources to build the libusrsctp, which has to be linked to the object file of an example program. In addition there are two applications in the folder `programs` that can be built and run.
 
 ### Building the Library and the Applications
 #### Unix-like Operating Systems
@@ -376,7 +376,7 @@ SCTP_RESET_STREAMS | struct sctp_reset_streams | w
 SCTP_RESET_ASSOC | struct sctp_assoc_t | w
 SCTP_ADD_STREAMS | struct sctp_add_streams | w
 
-Further usage details are described in [RFC 6458](https://tools.ietf.org/html/rfc6458), [RFC 6525](https://tools.ietf.org/html/rfc6525), and [RFC 6951](https://tools.ietf.org/html/rfc6951).
+Further usage details are described in [RFC 6458](https://tools.ietf.org/html/rfc6458), [RFC 6525](https://tools.ietf.org/html/rfc6525), and [draft-ietf-tsvwg-sctp-udp-encaps-03](https://tools.ietf.org/html/draft-ietf-tsvwg-sctp-udp-encaps-03) (work in progress).
 
 ## Sysctl variables
 
@@ -489,7 +489,7 @@ When one-2-one hits qlimit abort. Default: 0
 The SACK frequency defines the number of packets that are awaited, before a SACK is sent. The default value is 2.
 
 #### usrsctp_sysctl_set_sctp_delayed_sack_time_default()
-As a SACK (Selective Acknowledgment) is sent after every other packet, a timer is set to send a SACK in case another packet does not arrive in due time. The default value for this timer is 200ms.
+As a SACK (Selective Acknowlegment) is sent after every other packet, a timer is set to send a SACK in case another packet does not arrive in due time. The default value for this timer is 200ms.
 
 #### usrsctp_sysctl_set_sctp_strict_sacks()
 TBD
@@ -503,7 +503,7 @@ In some cases it is not desirable to wait for the SACK timer to expire before a 
 
 #### usrsctp_sysctl_set_sctp_L2_abc_variable()
 TBD
-SCTP ABC max increase per SACK (L). Default: 2
+SCTP ABC max increase per SACK (L). Default: 1
 
 ## Change Max Burst
 Max burst defines the maximum number of packets that may be sent in one flight.
@@ -703,7 +703,7 @@ sctp_max_chunks_on_queue | Default max chunks on queue per asoc | 512
 sctp_min_split_point | Minimum size when splitting a chunk | 2904
 sctp_chunkscale | Tunable for Scaling of number of chunks and messages | 10
 sctp_mbuf_threshold_count | Maximum number of small mbufs in a chain | 5
-sctp_heartbeat_interval_default | Default time between two Heartbeats | 30000ms
+sctp_heartbeat_interval_default | Deafult time between two Heartbeats | 30000ms
 sctp_pmtu_raise_time_default | Default PMTU raise timer | 600secs
 sctp_shutdown_guard_time_default | Default shutdown guard timer | 180secs
 sctp_secret_lifetime_default | Default secret lifetime | 3600secs
@@ -713,7 +713,7 @@ sctp_cmt_on_off | Turn CMT on or off. | 0
 sctp_cmt_use_dac | Use delayed acknowledgment for CMT | 0
 sctp_fr_max_burst_default | Default max burst for SCTP endpoints when fast retransmitting | 4
 sctp_auto_asconf | Enable SCTP Auto-ASCONF | 1
-sctp_multiple_asconfs | Enable SCTP Multiple-ASCONFs | 0
+sctp_multiple_asconfs | Enable SCTP Muliple-ASCONFs | 0
 sctp_asconf_auth_nochk | Disable SCTP ASCONF AUTH requirement | 0
 sctp_auth_disable | Disable SCTP AUTH function | 0
 sctp_nat_friendly | SCTP NAT friendly operation | 1
@@ -729,7 +729,7 @@ sctp_default_ss_module | Default stream scheduling module | 0
 sctp_default_frag_interleave | Default fragment interleave level | 1
 sctp_mobility_base | Enable SCTP base mobility | 0
 sctp_mobility_fasthandoff | Enable SCTP fast handoff | 0
-sctp_L2_abc_variable | SCTP ABC max increase per SACK (L) | 2
+sctp_L2_abc_variable | SCTP ABC max increase per SACK (L) | 1
 sctp_vtag_time_wait | Vtag time wait time, 0 disables it. | 60secs
 sctp_blackhole | Enable SCTP blackholing | 0
 sctp_path_pf_threshold | Default potentially failed threshold | 65535
